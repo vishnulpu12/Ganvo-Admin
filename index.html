@@ -346,15 +346,25 @@
           <div class="card">
             <h2 style="margin:0 0 10px;font-size:15px;text-align:center">Live Phone Popup Preview</h2>
             <div class="phone">
-              <div class="screen">
-                <div class="dialog">
-                  <div style="font-weight:700;font-size:16px;margin-bottom:8px" id="prevTitle">Update Available</div>
-                  <span class="tag tag-tint" id="prevVer">Version 1.0.1</span>
-                  <p style="font-size:12.5px;color:var(--muted);line-height:1.45;margin:8px 0 0" id="prevMsg">New features, faster billing and bug fixes!</p>
-                  <div class="force-note" id="prevForceNote">Please update your app to continue using Ganvo.</div>
-                  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
-                    <button class="btn btn-outline" id="prevLater">Later</button>
-                    <button class="btn btn-primary">Update Now</button>
+              <div class="screen" style="align-items:flex-end;padding:0;background:linear-gradient(180deg,#FFF7ED 0%,#FDE8D2 100%)">
+                <div class="dialog" style="border-radius:24px 24px 0 0;border:0;padding:16px 16px 18px;box-shadow:0 -8px 24px rgba(67,20,7,0.12)">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+                    <svg width="26" height="26" viewBox="0 0 200 200">
+                      <rect width="200" height="200" rx="46" fill="#C2410C"></rect>
+                      <path d="M36 78L52 40H148L164 78Q148 98 132 78Q116 98 100 78Q84 98 68 78Q52 98 36 78Z" fill="#FFF7ED"></path>
+                      <path d="M100 100V132C100 170 144 172 144 142" fill="none" stroke="#FFF7ED" stroke-width="18" stroke-linecap="round"></path>
+                      <g fill="#FCD34D"><circle cx="76" cy="112" r="7"></circle><circle cx="124" cy="112" r="7"></circle></g>
+                    </svg>
+                    <b style="font-size:15px">Ganvo</b>
+                    <span id="prevCloseX" style="margin-left:auto;color:var(--muted);font-size:16px">×</span>
+                  </div>
+                  <div style="font-weight:700;font-size:17px;margin-bottom:4px" id="prevTitle">Update available</div>
+                  <div id="prevForceNote" style="font-size:11.5px;color:var(--muted);margin-bottom:8px">To use this app, download the latest version.</div>
+                  <div style="font-weight:700;font-size:12px;margin-top:8px">What's new</div>
+                  <p style="font-size:11.5px;color:var(--muted);line-height:1.45;margin:3px 0 0" id="prevMsg">Version 1.0.1 — New features, faster billing and bug fixes!</p>
+                  <div style="display:flex;gap:8px;margin-top:14px">
+                    <button class="btn btn-outline" id="prevLater" style="flex:1;border-radius:999px;border-color:var(--terracotta);color:var(--terracotta);font-size:12px">Later</button>
+                    <button class="btn btn-primary" style="flex:1;border-radius:999px;font-size:12px">Update</button>
                   </div>
                 </div>
               </div>
@@ -678,11 +688,14 @@
       const p = currentUpdatePayload();
       $("optBtn").classList.toggle("active", !forceMode);
       $("forceBtn").classList.toggle("active", forceMode);
-      $("prevTitle").textContent = forceMode ? "Update Required" : "Update Available";
-      $("prevVer").textContent = "Version " + p.versionName;
-      $("prevMsg").textContent = p.message;
-      $("prevForceNote").style.display = forceMode ? "block" : "none";
-      $("prevLater").style.display = forceMode ? "none" : "inline-flex";
+      $("prevTitle").textContent = forceMode ? "Update required" : "Update available";
+      $("prevMsg").textContent = `Version ${p.versionName} — ${p.message}`;
+      $("prevForceNote").textContent = forceMode
+        ? "To use this app, download the latest version."
+        : "A newer version of Ganvo is ready to download.";
+      $("prevForceNote").style.display = "block";
+      $("prevCloseX").style.display = forceMode ? "none" : "inline";
+      $("prevLater").textContent = forceMode ? "More info" : "Later";
       $("jsonPreview").textContent = JSON.stringify(p, null, 2);
     }
     $("optBtn").onclick = () => { forceMode = false; $("minVersionCode").value = Math.max(1, (parseInt($("latestVersionCode").value, 10) || 2) - 1); syncUpdatePreview(); };
