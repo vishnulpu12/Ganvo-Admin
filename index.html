@@ -244,7 +244,7 @@
           <div class="card table-wrap">
             <table>
               <thead>
-                <tr><th>Shop Name</th><th>Owner</th><th>City</th><th>Phone</th><th>Type</th><th>Sales</th><th>Udhar</th><th></th></tr>
+                <tr><th>Shop ID</th><th>Shop Name</th><th>Owner</th><th>City</th><th>Phone</th><th>Type</th><th>Sales</th><th>Udhar</th><th></th></tr>
               </thead>
               <tbody id="tblShops"></tbody>
             </table>
@@ -413,22 +413,50 @@
       return new Date(Date.now() + 330 * 60000 + offset * 86400000).toISOString().slice(0, 10);
     }
 
+    function makeShopCode(shopName, idx) {
+      const prefix = String(shopName || "SHP").replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 3).padEnd(3, "X");
+      return `GV-${prefix}-${String(idx + 1).padStart(3, "0")}`;
+    }
+
+    function assignBillNumbers(billsEntries) {
+      // Sort oldest-first so legacy bills get stable sequential numbers per date
+      const sorted = [...billsEntries].sort(([, a], [, b]) => (a?.createdAt || 0) - (b?.createdAt || 0));
+      const daySeq = {};
+      const result = new Map();
+      sorted.forEach(([bid, b]) => {
+        if (b?.billNumber && /^GV-/i.test(b.billNumber)) {
+          result.set(bid, b.billNumber);
+        } else {
+          const d = String(b?.date || "0000-00-00").replace(/-/g, "").slice(2);
+          daySeq[d] = (daySeq[d] || 0) + 1;
+          result.set(bid, `GV-${d}-${String(daySeq[d]).padStart(3, "0")}`);
+        }
+      });
+      return result;
+    }
+
     function getShopsList() {
       const activeKeys = new Set(Array.from({ length: 7 }, (_, i) => istDateOffset(-i)));
-      return Object.entries(rawUsers || {}).filter(([, u]) => u && typeof u === "object").map(([uid, u]) => {
+      const rawEntries = Object.entries(rawUsers || {})
+        .filter(([, u]) => u && typeof u === "object")
+        .sort(([, a], [, b]) => (a?.info?.createdAt || 0) - (b?.info?.createdAt || 0));
+
+      return rawEntries.map(([uid, u], idx) => {
         const info = u.info || {};
+        const shopCode = info.shopCode || makeShopCode(info.shop, idx);
         const data = u.data || {};
         const salesEntries = Object.entries(data.salesDays || {});
         const totalSales = salesEntries.reduce((s, [, d]) => s + (Number(d?.amount) || 0), 0);
         const totalUnits = salesEntries.reduce((s, [, d]) => s + (Number(d?.units) || 0), 0);
         const isActive7 = salesEntries.some(([k, d]) => activeKeys.has(k) && (Number(d?.amount) || 0) > 0);
         const bills = Object.entries(data.bills || {});
+        const billNoMap = assignBillNumbers(bills);
         const hasNewAppUsage = bills.some(([, b]) => b && b.paymentMethod) || Object.keys(data.udharTransactions || {}).length > 0;
         const customers = Object.entries(data.customers || {});
         const totalUdhar = customers.reduce((s, [, c]) => s + (Number(c?.due) || 0), 0);
         const products = Object.entries(data.products || {});
         const productPhotos = u.productPhotos || {};
-        return { uid, info, data, productPhotos, totalSales, totalUnits, isActive7, hasNewAppUsage, bills, customers, totalUdhar, products, salesEntries };
+        return { uid, shopCode, info, data, productPhotos, totalSales, totalUnits, isActive7, hasNewAppUsage, bills, billNoMap, customers, totalUdhar, products, salesEntries };
       });
     }
 
@@ -479,9 +507,10 @@
       });
 
       const q = ($("searchShops").value || "").toLowerCase();
-      const filtered = shops.filter(s => `${s.info.shop} ${s.info.name} ${s.info.city} ${s.info.ownerPhone} ${s.info.mail}`.toLowerCase().includes(q));
+      const filtered = shops.filter(s => `${s.shopCode} ${s.info.shop} ${s.info.name} ${s.info.city} ${s.info.ownerPhone} ${s.info.mail}`.toLowerCase().includes(q));
       $("tblShops").innerHTML = filtered.map(s => `
         <tr class="shop-row" data-uid="${esc(s.uid)}">
+          <td><span class="tag tag-tint">${esc(s.shopCode)}</span></td>
           <td><b>${esc(s.info.shop || "Unnamed Shop")}</b></td>
           <td>${esc(s.info.name || "—")}</td>
           <td>${esc(s.info.city || "—")}</td>
@@ -490,7 +519,7 @@
           <td><b>${rs(s.totalSales)}</b></td>
           <td style="color:${s.totalUdhar > 0 ? "var(--terracotta)" : "var(--green)"};font-weight:700">${rs(s.totalUdhar)}</td>
           <td><button class="btn btn-outline" style="padding:5px 10px;font-size:11.5px">View →</button></td>
-        </tr>`).join("") || `<tr><td colspan="8" style="color:var(--muted)">No shops found.</td></tr>`;
+        </tr>`).join("") || `<tr><td colspan="9" style="color:var(--muted)">No shops found.</td></tr>`;
 
       document.querySelectorAll("tr.shop-row").forEach(tr => tr.onclick = () => openShopDetail(tr.dataset.uid));
     }
@@ -507,6 +536,7 @@
       $("sdSub").textContent = `${i.name || "Owner"} · ${i.city || "City not set"}`;
 
       $("sdInfoGrid").innerHTML = [
+        ["Shop ID", shop.shopCode],
         ["Owner", i.name || "—"],
         ["Phone", i.ownerPhone || "—"],
         ["Email", i.mail || "—"],
@@ -514,7 +544,7 @@
         ["City / Area", i.city || "—"],
         ["Low Stock Limit", i.lowStockLimit || 8],
         ["Address", i.address || "—"],
-        ["UID", shop.uid],
+        ["Firebase UID", shop.uid],
       ].map(([k, v]) => `<div class="info-item"><small>${esc(k)}</small><span>${esc(v)}</span></div>`).join("");
 
       const stockUnits = shop.products.reduce((s, [, p]) => s + (Number(p?.stock) || 0), 0);
@@ -536,7 +566,8 @@
       $("sdTblBills").innerHTML = shop.bills.sort(([,a],[,b]) => (b?.createdAt || 0) - (a?.createdAt || 0)).map(([bid, b]) => {
         const pm = (b?.paymentMethod || "").toLowerCase();
         const method = pm === "cash" ? "Cash" : pm === "upi" ? "UPI" : (pm === "credit" || pm === "udhar") ? "Credit" : pm === "partial" ? "Partial" : "Not recorded";
-        return `<tr><td><b>${esc(b?.billNumber || bid.slice(-6).toUpperCase())}</b></td><td>${esc(b?.date || "")}</td><td>${esc(b?.customerName || "Walk-in")}</td><td><span class="tag tag-tint">${method}</span></td><td>${Number(b?.units) || 0}</td><td><b>${rs(b?.amount)}</b></td><td>${b?.paidAmount != null ? rs(b.paidAmount) : "—"}</td><td>${b?.dueAdded != null ? rs(b.dueAdded) : "—"}</td></tr>`;
+        const displayNo = shop.billNoMap.get(bid) || bid.slice(-6).toUpperCase();
+        return `<tr><td><b>${esc(displayNo)}</b></td><td>${esc(b?.date || "")}</td><td>${esc(b?.customerName || "Walk-in")}</td><td><span class="tag tag-tint">${method}</span></td><td>${Number(b?.units) || 0}</td><td><b>${rs(b?.amount)}</b></td><td>${b?.paidAmount != null ? rs(b.paidAmount) : "—"}</td><td>${b?.dueAdded != null ? rs(b.dueAdded) : "—"}</td></tr>`;
       }).join("") || `<tr><td colspan="8" style="color:var(--muted)">No bills recorded in this shop.</td></tr>`;
 
       $("sdTblUdhar").innerHTML = shop.customers.sort(([,a],[,b]) => (Number(b?.due)||0) - (Number(a?.due)||0)).map(([, c]) => {
@@ -687,4 +718,3 @@
   </script>
 </body>
 </html>
-
