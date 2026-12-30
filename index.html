@@ -186,7 +186,7 @@
           <div class="card">
             <div class="stat-label">Total Users / Shops</div>
             <div class="stat-val" id="ovTotalUsers">0</div>
-            <div class="stat-sub" id="ovPlanSplit">0 Paid · 0 Free</div>
+            <div class="stat-sub">Registered shop accounts</div>
           </div>
           <div class="card">
             <div class="stat-label">Active (Last 7 Days)</div>
@@ -244,7 +244,7 @@
           <div class="card table-wrap">
             <table>
               <thead>
-                <tr><th>Shop Name</th><th>Owner</th><th>City</th><th>Phone</th><th>Type</th><th>Plan</th><th>Sales</th><th>Udhar</th><th></th></tr>
+                <tr><th>Shop Name</th><th>Owner</th><th>City</th><th>Phone</th><th>Type</th><th>Sales</th><th>Udhar</th><th></th></tr>
               </thead>
               <tbody id="tblShops"></tbody>
             </table>
@@ -261,7 +261,6 @@
                 <p id="sdSub">Owner · City</p>
               </div>
             </div>
-            <span id="sdPlanBadge" class="tag tag-tint">free</span>
           </div>
 
           <!-- Shop Info Card -->
@@ -428,8 +427,22 @@
         const customers = Object.entries(data.customers || {});
         const totalUdhar = customers.reduce((s, [, c]) => s + (Number(c?.due) || 0), 0);
         const products = Object.entries(data.products || {});
-        return { uid, info, plan: (u.plan || "free").toLowerCase(), data, totalSales, totalUnits, isActive7, hasNewAppUsage, bills, customers, totalUdhar, products, salesEntries };
+        const productPhotos = u.productPhotos || {};
+        return { uid, info, data, productPhotos, totalSales, totalUnits, isActive7, hasNewAppUsage, bills, customers, totalUdhar, products, salesEntries };
       });
+    }
+
+    function productThumbHtml(name, photo) {
+      const words = String(name || "IT").trim().split(/\s+/).filter(Boolean);
+      const mono = (words.length >= 2 ? words[0][0] + words[1][0] : String(name || "IT").slice(0, 2)).toUpperCase();
+      const boxStyle = "width:36px;height:36px;border-radius:8px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--tint);color:var(--terracotta);font-weight:700;font-size:11px;overflow:hidden;border:1px solid var(--rule)";
+      if (photo && typeof photo === "string") {
+        const src = photo.startsWith("data:image/") ? photo : (/^[a-z0-9-]+\.webp$/i.test(photo) ? "https://ganvo.netlify.app/product-photos/" + photo : "");
+        if (src) {
+          return `<span style="${boxStyle}"><img src="${esc(src)}" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.textContent='${esc(mono)}'"></span>`;
+        }
+      }
+      return `<span style="${boxStyle}">${esc(mono)}</span>`;
     }
 
     function renderOverviewAndList() {
@@ -439,13 +452,11 @@
       const totalBills = shops.reduce((s, x) => s + x.bills.length, 0);
       const totalUdhar = shops.reduce((s, x) => s + x.totalUdhar, 0);
       const pendingCusts = shops.reduce((s, x) => s + x.customers.filter(([, c]) => (Number(c?.due) || 0) > 0).length, 0);
-      const paidCnt = shops.filter(x => x.plan === "paid").length;
       const appUsers = shops.filter(x => x.hasNewAppUsage).length;
       const active7 = shops.filter(x => x.isActive7).length;
 
       $("cntShops").textContent = shops.length;
       $("ovTotalUsers").textContent = shops.length;
-      $("ovPlanSplit").textContent = `${paidCnt} Paid · ${shops.length - paidCnt} Free`;
       $("ovActive7").textContent = active7;
       $("ovAppUsers").textContent = appUsers;
       $("ovWebUsers").textContent = shops.length - appUsers;
@@ -476,11 +487,10 @@
           <td>${esc(s.info.city || "—")}</td>
           <td>${esc(s.info.ownerPhone || "—")}</td>
           <td><span class="tag ${s.hasNewAppUsage ? "tag-blue" : "tag-warn"}">${s.hasNewAppUsage ? "App / Updated" : "Web / Legacy"}</span></td>
-          <td><span class="tag ${s.plan === "paid" ? "tag-ok" : "tag-tint"}">${esc(s.plan)}</span></td>
           <td><b>${rs(s.totalSales)}</b></td>
           <td style="color:${s.totalUdhar > 0 ? "var(--terracotta)" : "var(--green)"};font-weight:700">${rs(s.totalUdhar)}</td>
           <td><button class="btn btn-outline" style="padding:5px 10px;font-size:11.5px">View →</button></td>
-        </tr>`).join("") || `<tr><td colspan="9" style="color:var(--muted)">No shops found.</td></tr>`;
+        </tr>`).join("") || `<tr><td colspan="8" style="color:var(--muted)">No shops found.</td></tr>`;
 
       document.querySelectorAll("tr.shop-row").forEach(tr => tr.onclick = () => openShopDetail(tr.dataset.uid));
     }
@@ -495,8 +505,6 @@
       const i = shop.info;
       $("sdShopName").textContent = i.shop || "Unnamed Shop";
       $("sdSub").textContent = `${i.name || "Owner"} · ${i.city || "City not set"}`;
-      $("sdPlanBadge").textContent = shop.plan;
-      $("sdPlanBadge").className = "tag " + (shop.plan === "paid" ? "tag-ok" : "tag-tint");
 
       $("sdInfoGrid").innerHTML = [
         ["Owner", i.name || "—"],
@@ -519,9 +527,10 @@
       $("sdCustCnt").textContent = `${shop.customers.length} customers`;
 
       const limit = Number(i.lowStockLimit) || 8;
-      $("sdTblProducts").innerHTML = shop.products.map(([, p]) => {
+      $("sdTblProducts").innerHTML = shop.products.map(([pid, p]) => {
         const st = Number(p?.stock) || 0;
-        return `<tr><td><b>${esc(p?.name)}</b></td><td>${esc(p?.category || "Grocery")}</td><td>${rs(p?.price)}</td><td>${st}</td><td>${Number(p?.unitsSold) || 0}</td><td>${esc(p?.barcode || "—")}</td><td><span class="tag ${st === 0 ? "tag-err" : st < limit ? "tag-warn" : "tag-ok"}">${st === 0 ? "Out" : st < limit ? "Low" : "OK"}</span></td></tr>`;
+        const photo = shop.productPhotos[pid] || "";
+        return `<tr><td><div style="display:flex;align-items:center;gap:10px">${productThumbHtml(p?.name, photo)}<b>${esc(p?.name)}</b></div></td><td>${esc(p?.category || "Grocery")}</td><td>${rs(p?.price)}</td><td>${st}</td><td>${Number(p?.unitsSold) || 0}</td><td>${esc(p?.barcode || "—")}</td><td><span class="tag ${st === 0 ? "tag-err" : st < limit ? "tag-warn" : "tag-ok"}">${st === 0 ? "Out" : st < limit ? "Low" : "OK"}</span></td></tr>`;
       }).join("") || `<tr><td colspan="7" style="color:var(--muted)">No products in this shop.</td></tr>`;
 
       $("sdTblBills").innerHTML = shop.bills.sort(([,a],[,b]) => (b?.createdAt || 0) - (a?.createdAt || 0)).map(([bid, b]) => {
@@ -678,3 +687,4 @@
   </script>
 </body>
 </html>
+
