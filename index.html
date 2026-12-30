@@ -402,12 +402,49 @@
       el.textContent = msg;
     }
 
-    function switchTab(name) {
+    function switchTab(name, push = true) {
       document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + name));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      if (name === "shops") {
+        selectedUid = null;
+        $("shopDetailView").classList.add("hidden");
+        $("shopsListView").classList.remove("hidden");
+      }
+      if (push) {
+        const target = "#/" + name;
+        if (location.hash !== target) history.pushState({ tab: name }, "", target);
+      }
     }
     document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
     $("goShopsBtn").onclick = () => switchTab("shops");
+
+    function setShopSubTab(subtab, push = true) {
+      document.querySelectorAll(".subtab").forEach(b => b.classList.toggle("active", b.dataset.sdtab === subtab));
+      ["products", "bills", "udhar", "daily"].forEach(k => $("sdPanel-" + k).classList.toggle("hidden", k !== subtab));
+      if (push && selectedUid) {
+        const target = `#/shops/${encodeURIComponent(selectedUid)}/${subtab}`;
+        if (location.hash !== target) history.pushState({ tab: "shops", uid: selectedUid, subtab }, "", target);
+      }
+    }
+
+    function applyRouteFromHash() {
+      const hash = (location.hash || "#/overview").replace(/^#\/?/, "");
+      const parts = hash.split("/").filter(Boolean);
+      const section = parts[0] || "overview";
+
+      if (section === "shops" && parts[1]) {
+        const uid = decodeURIComponent(parts[1]);
+        const sub = parts[2] || "products";
+        switchTab("shops", false);
+        openShopDetail(uid, sub, false);
+      } else if (["overview", "shops", "updates"].includes(section)) {
+        switchTab(section, false);
+      } else {
+        switchTab("overview", false);
+      }
+    }
+    window.addEventListener("popstate", applyRouteFromHash);
+    window.addEventListener("hashchange", applyRouteFromHash);
 
     function istDateOffset(offset = 0) {
       return new Date(Date.now() + 330 * 60000 + offset * 86400000).toISOString().slice(0, 10);
@@ -524,12 +561,17 @@
       document.querySelectorAll("tr.shop-row").forEach(tr => tr.onclick = () => openShopDetail(tr.dataset.uid));
     }
 
-    function openShopDetail(uid) {
+    function openShopDetail(uid, subtab = "products", push = true) {
       const shop = getShopsList().find(s => s.uid === uid);
       if (!shop) return;
       selectedUid = uid;
       $("shopsListView").classList.add("hidden");
       $("shopDetailView").classList.remove("hidden");
+      setShopSubTab(subtab, false);
+      if (push) {
+        const target = `#/shops/${encodeURIComponent(uid)}/${subtab}`;
+        if (location.hash !== target) history.pushState({ tab: "shops", uid, subtab }, "", target);
+      }
 
       const i = shop.info;
       $("sdShopName").textContent = i.shop || "Unnamed Shop";
@@ -581,14 +623,10 @@
     }
 
     $("backToShopsBtn").onclick = () => {
-      selectedUid = null;
-      $("shopDetailView").classList.add("hidden");
-      $("shopsListView").classList.remove("hidden");
+      if (history.length > 1) history.back();
+      else switchTab("shops", true);
     };
-    document.querySelectorAll(".subtab").forEach(btn => btn.onclick = () => {
-      document.querySelectorAll(".subtab").forEach(b => b.classList.toggle("active", b === btn));
-      ["products", "bills", "udhar", "daily"].forEach(k => $("sdPanel-" + k).classList.toggle("hidden", k !== btn.dataset.sdtab));
-    });
+    document.querySelectorAll(".subtab").forEach(btn => btn.onclick = () => setShopSubTab(btn.dataset.sdtab, true));
     $("searchShops").addEventListener("input", renderOverviewAndList);
 
     $("jsonFileInput").onchange = async (e) => {
@@ -616,7 +654,7 @@
         $("sourceTitle").textContent = "Live Firebase";
         $("sourceSub").textContent = `${Object.keys(rawUsers).length} shops synced`;
         renderOverviewAndList();
-        if (selectedUid) openShopDetail(selectedUid);
+        applyRouteFromHash();
         showStatus("globalStatus", "Live data synced.", true);
       } catch {
         showStatus("globalStatus", "Permission denied reading all shops. Make sure vipgodxowner@gmail.com rule is published in Firebase Console.", false);
