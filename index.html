@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ganvo Super Admin Dashboard</title>
+  <title>Ganvo Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -24,116 +24,78 @@
       --amber-bg: #FEF3C7;
       --red: #B91C1C;
       --red-bg: #FEE2E2;
+      --blue: #0369A1;
+      --blue-bg: #E0F2FE;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-      background: var(--paper);
-      color: var(--ink);
-      min-height: 100vh;
-    }
+    body { margin: 0; font-family: 'Poppins', system-ui, -apple-system, sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh; }
     .hidden { display: none !important; }
-    .app { display: grid; grid-template-columns: 256px 1fr; min-height: 100vh; }
-    @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--rule); } }
+    .app { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+    @media (max-width: 860px) { .app { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--rule); } }
 
-    .sidebar {
-      background: var(--surface);
-      border-right: 1px solid var(--rule);
-      padding: 18px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .sidebar { background: var(--surface); border-right: 1px solid var(--rule); padding: 18px 14px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
     .brand-title { font-weight: 700; font-size: 16px; line-height: 1.15; }
     .brand-sub { font-size: 11px; color: var(--muted); }
-    .badge {
-      background: var(--tint);
-      color: var(--terracotta);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 2px 7px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-    .nav-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); padding: 4px 10px 0; text-transform: uppercase; }
-    .nav-btn {
-      width: 100%;
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-      font: 500 13px 'Poppins', sans-serif;
-      padding: 10px 12px;
-      border-radius: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      text-align: left;
-    }
+    .badge { background: var(--tint); color: var(--terracotta); font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; }
+    .nav-btn { width: 100%; border: 0; background: transparent; color: var(--ink); font: 500 13.5px 'Poppins', sans-serif; padding: 10px 12px; border-radius: 11px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; }
     .nav-btn:hover { background: var(--paper); }
     .nav-btn.active { background: var(--tint); color: var(--terracotta); font-weight: 700; }
-    .pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--paper); color: var(--muted); }
+    .pill { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--paper); color: var(--muted); }
     .nav-btn.active .pill { background: #fff; color: var(--terracotta); }
 
-    .source-box {
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 11.5px;
-    }
-    .source-box b { display: block; margin-bottom: 4px; }
-    .main { padding: 22px 24px 48px; max-width: 1320px; width: 100%; }
+    .source-box { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 10px; font-size: 11.5px; margin-bottom: 4px; }
+    .main { padding: 22px 24px 48px; max-width: 1240px; width: 100%; }
     .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
     .head h1 { margin: 0; font-size: 22px; }
     .head p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
 
-    .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 18px; box-shadow: 0 2px 12px rgba(67,20,7,0.03); }
+    .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(67,20,7,0.03); }
     .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
     @media (max-width: 1024px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
     .stat-label { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-val { font-size: 24px; font-weight: 700; margin: 6px 0 2px; }
+    .stat-val { font-size: 24px; font-weight: 700; margin: 5px 0 2px; }
     .stat-sub { font-size: 11.5px; color: var(--muted); }
 
     .grid2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 16px; }
-    @media (max-width: 980px) { .grid2 { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .grid2 { grid-template-columns: 1fr; } }
 
-    .btn {
-      border: 0; border-radius: 10px; padding: 9px 14px; font: 600 12.5px 'Poppins', sans-serif;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
+    .btn { border: 0; border-radius: 10px; padding: 9px 14px; font: 600 12.5px 'Poppins', sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-primary { background: var(--terracotta); color: #fff; }
     .btn-primary:hover { background: var(--terracotta-dark); }
     .btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--rule); }
     .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid #FECACA; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    input, textarea, select {
-      width: 100%; border: 1px solid var(--rule); border-radius: 11px; padding: 10px 12px;
-      font: 13.5px 'Poppins', sans-serif; color: var(--ink); background: #FFFBF7; outline: none;
-    }
-    input:focus, textarea:focus, select:focus { border-color: var(--terracotta); background: #fff; }
+    input, textarea, select { width: 100%; border: 1px solid var(--rule); border-radius: 11px; padding: 10px 12px; font: 13.5px 'Poppins', sans-serif; color: var(--ink); background: #FFFBF7; outline: none; }
+    input:focus, textarea:focus { border-color: var(--terracotta); background: #fff; }
     label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; }
     textarea { min-height: 76px; resize: vertical; }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
     th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: #FFFBF7; }
+    tr.shop-row { cursor: pointer; transition: background .12s; }
+    tr.shop-row:hover { background: var(--paper); }
+
     .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
     .tag-ok { background: var(--green-bg); color: var(--green); }
     .tag-warn { background: var(--amber-bg); color: var(--amber); }
     .tag-err { background: var(--red-bg); color: var(--red); }
     .tag-tint { background: var(--tint); color: var(--terracotta); }
+    .tag-blue { background: var(--blue-bg); color: var(--blue); }
+
+    .subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 12px; }
+    .subtab { border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 8px 14px; font: 600 12.5px 'Poppins', sans-serif; cursor: pointer; }
+    .subtab.active { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 720px) { .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .info-grid { grid-template-columns: 1fr; } }
+    .info-item small { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .info-item span { font-size: 13.5px; font-weight: 600; word-break: break-word; }
 
     .status { margin-top: 10px; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; display: none; }
     .status.ok { display: block; background: var(--green-bg); color: var(--green); }
@@ -145,14 +107,13 @@
     .toggle-btn.active { background: #fff; color: var(--terracotta); box-shadow: 0 2px 6px rgba(67,20,7,0.08); }
 
     .phone { width: 290px; max-width: 100%; margin: 0 auto; background: #1C1917; border-radius: 36px; padding: 12px; box-shadow: 0 18px 44px rgba(67,20,7,0.22); }
-    .screen { background: #C9B5A4; border-radius: 24px; min-height: 410px; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .screen { background: #C9B5A4; border-radius: 24px; min-height: 400px; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .dialog { background: #fff; border: 1px solid var(--rule); border-radius: 18px; padding: 16px; width: 100%; }
     .force-note { margin-top: 8px; font-size: 11px; font-weight: 600; color: var(--red); display: none; }
-    .auth-card { max-width: 420px; margin: 48px auto; }
   </style>
 </head>
 <body>
-  <!-- LOGIN GATE (must sign in with Google as vipgodxowner@gmail.com before dashboard opens) -->
+  <!-- LOGIN GATE -->
   <div id="loginGate" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--paper)">
     <div class="card" style="width:100%;max-width:400px;text-align:center;padding:32px 26px">
       <div style="display:flex;justify-content:center;margin-bottom:14px">
@@ -165,7 +126,7 @@
       </div>
       <h1 style="margin:0 0 6px;font-size:22px">Ganvo Admin</h1>
       <p style="margin:0 0 22px;font-size:13px;color:var(--muted)">
-        Sign in with Google (<b>vipgodxowner@gmail.com</b>) to inspect shop data and publish app updates.
+        Sign in with Google (<b>vipgodxowner@gmail.com</b>) to inspect shops and publish app updates.
       </p>
       <button class="btn btn-primary" id="googleLoginBtn" style="width:100%;padding:13px 16px;font-size:14.5px" type="button">
         Sign in with Google
@@ -174,8 +135,8 @@
     </div>
   </div>
 
+  <!-- MAIN ADMIN APP -->
   <div id="adminApp" class="app hidden">
-    <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="brand">
         <svg width="34" height="34" viewBox="0 0 200 200">
@@ -191,142 +152,173 @@
       </div>
 
       <div class="source-box">
-        <b id="sourceTitle">Data Source: Live Firebase</b>
-        <div id="sourceSub" style="color:var(--muted);margin-bottom:8px">Read-only shop inspector</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn btn-primary" style="flex:1;padding:7px 8px;font-size:11.5px" id="refreshLiveBtn">Refresh Live</button>
-          <button class="btn btn-outline" style="flex:1;padding:7px 8px;font-size:11.5px" onclick="document.getElementById('jsonFileInput').click()">JSON File</button>
+        <b id="sourceTitle">Live Firebase</b>
+        <div id="sourceSub" style="color:var(--muted);margin-bottom:8px">Read-only inspector</div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-primary" style="flex:1;padding:7px;font-size:11.5px" id="refreshLiveBtn">Refresh</button>
+          <button class="btn btn-outline" style="flex:1;padding:7px;font-size:11.5px" onclick="document.getElementById('jsonFileInput').click()">JSON</button>
           <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
         </div>
       </div>
 
-      <div class="nav-label">Operations</div>
       <button class="nav-btn active" data-tab="overview">Overview</button>
       <button class="nav-btn" data-tab="shops">Shops &amp; Profile <span class="pill" id="cntShops">0</span></button>
-      <button class="nav-btn" data-tab="stock">Inventory &amp; Stock <span class="pill" id="cntStock">0</span></button>
-      <button class="nav-btn" data-tab="bills">POS Bills <span class="pill" id="cntBills">0</span></button>
-      <button class="nav-btn" data-tab="udhar">Udhar Khata <span class="pill" id="cntUdhar">₹0</span></button>
-
-      <div class="nav-label">Release</div>
       <button class="nav-btn" data-tab="updates">App Updates <span class="badge">Publish</span></button>
 
       <div style="margin-top:auto;font-size:11px;color:var(--muted);border-top:1px solid var(--rule);padding-top:10px">
-        <div id="signedUserTxt">Not signed in</div>
-        <button id="logoutBtn" class="btn btn-outline hidden" style="width:100%;margin-top:8px;padding:7px">Logout</button>
+        <div id="signedUserTxt" style="word-break:break-all"></div>
+        <button id="logoutBtn" class="btn btn-outline" style="width:100%;margin-top:8px;padding:7px">Logout</button>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main">
-      <!-- OVERVIEW -->
+      <!-- 1. OVERVIEW -->
       <section id="tab-overview">
         <div class="head">
           <div>
-            <h1>Vyapar Overview</h1>
-            <p>Aggregate sales, shops, inventory, bills &amp; udhar across <b>com.ganvo</b></p>
+            <h1>Platform Overview</h1>
+            <p>How many users are using Ganvo (App &amp; Web share the same Firebase database)</p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-outline" id="btnQuickUpdates">Publish App Update</button>
-            <button class="btn btn-primary" id="btnReloadLive">Reload Live Data</button>
-          </div>
+          <button class="btn btn-primary" id="goShopsBtn">Browse All Shops</button>
         </div>
 
         <div class="stats">
           <div class="card">
-            <div class="stat-label">Aggregate Sales GMV</div>
-            <div class="stat-val" id="ovSales">₹0</div>
-            <div class="stat-sub" id="ovUnits">0 units sold</div>
+            <div class="stat-label">Total Users / Shops</div>
+            <div class="stat-val" id="ovTotalUsers">0</div>
+            <div class="stat-sub" id="ovPlanSplit">0 Paid · 0 Free</div>
           </div>
           <div class="card">
-            <div class="stat-label">Shops Loaded</div>
-            <div class="stat-val" id="ovShops">0</div>
-            <div class="stat-sub" id="ovPlans">0 Paid · 0 Free</div>
+            <div class="stat-label">Active (Last 7 Days)</div>
+            <div class="stat-val" style="color:var(--green)" id="ovActive7">0</div>
+            <div class="stat-sub">Shops with sales in last 7 days</div>
           </div>
           <div class="card">
-            <div class="stat-label">POS Bills Generated</div>
-            <div class="stat-val" id="ovBills">0</div>
-            <div class="stat-sub" id="ovAvgBill">Avg ₹0</div>
+            <div class="stat-label">New App Activity</div>
+            <div class="stat-val" style="color:var(--blue)" id="ovAppUsers">0</div>
+            <div class="stat-sub">Using payment-tracked bills / udhar</div>
           </div>
           <div class="card">
-            <div class="stat-label">Active Udhar Due</div>
-            <div class="stat-val" style="color:var(--terracotta)" id="ovUdhar">₹0</div>
-            <div class="stat-sub" id="ovUdharCusts">Across 0 customers</div>
+            <div class="stat-label">Web / Legacy Only</div>
+            <div class="stat-val" style="color:var(--amber)" id="ovWebUsers">0</div>
+            <div class="stat-sub">No new payment-tracked bills yet</div>
           </div>
         </div>
 
-        <div class="grid2">
+        <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
           <div class="card">
-            <h2 style="margin:0 0 10px;font-size:15px">Daily Sales Trend</h2>
-            <canvas id="salesChart" height="150"></canvas>
+            <div class="stat-label">Total Sales GMV</div>
+            <div class="stat-val" id="ovSales">₹0</div>
+            <div class="stat-sub" id="ovUnits">0 units sold across all shops</div>
           </div>
           <div class="card">
-            <h2 style="margin:0 0 10px;font-size:15px">Payment Method Mix</h2>
-            <canvas id="payChart" height="150"></canvas>
+            <div class="stat-label">Total Itemized Bills</div>
+            <div class="stat-val" id="ovBills">0</div>
+            <div class="stat-sub">Generated by all shops</div>
           </div>
+          <div class="card">
+            <div class="stat-label">Total Pending Udhar</div>
+            <div class="stat-val" style="color:var(--terracotta)" id="ovUdhar">₹0</div>
+            <div class="stat-sub" id="ovUdharCount">Across 0 pending customers</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:15px">Combined Daily Sales Trend</h2>
+          <canvas id="salesChart" height="110"></canvas>
         </div>
         <div id="globalStatus" class="status"></div>
       </section>
 
-      <!-- SHOPS -->
+      <!-- 2. SHOPS & PROFILE (list + click-through single shop inspector!) -->
       <section id="tab-shops" class="hidden">
-        <div class="head">
-          <div><h1>Shops &amp; Profile</h1><p>All loaded shopkeeper accounts</p></div>
-          <input id="searchShops" placeholder="Search shop, owner, phone, city..." style="max-width:280px" />
+        <!-- LIST VIEW -->
+        <div id="shopsListView">
+          <div class="head">
+            <div>
+              <h1>Shops &amp; Profile</h1>
+              <p>Click any shop to inspect only that shop’s profile, stock, bills, and udhar</p>
+            </div>
+            <input id="searchShops" placeholder="Search shop, owner, phone, city..." style="max-width:290px" />
+          </div>
+          <div class="card table-wrap">
+            <table>
+              <thead>
+                <tr><th>Shop Name</th><th>Owner</th><th>City</th><th>Phone</th><th>Type</th><th>Plan</th><th>Sales</th><th>Udhar</th><th></th></tr>
+              </thead>
+              <tbody id="tblShops"></tbody>
+            </table>
+          </div>
         </div>
-        <div class="card table-wrap">
-          <table>
-            <thead><tr><th>Shop</th><th>Owner</th><th>City</th><th>Phone</th><th>Email</th><th>Plan</th><th>Sales</th><th>Udhar</th></tr></thead>
-            <tbody id="tblShops"></tbody>
-          </table>
+
+        <!-- SINGLE SHOP DETAIL VIEW -->
+        <div id="shopDetailView" class="hidden">
+          <div class="head">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <button class="btn btn-outline" id="backToShopsBtn">← All Shops</button>
+              <div>
+                <h1 id="sdShopName">Shop Name</h1>
+                <p id="sdSub">Owner · City</p>
+              </div>
+            </div>
+            <span id="sdPlanBadge" class="tag tag-tint">free</span>
+          </div>
+
+          <!-- Shop Info Card -->
+          <div class="card" style="margin-bottom:14px">
+            <div class="info-grid" id="sdInfoGrid"></div>
+          </div>
+
+          <!-- Per-shop stats -->
+          <div class="stats">
+            <div class="card"><div class="stat-label">Total Sales</div><div class="stat-val" id="sdSales">₹0</div><div class="stat-sub" id="sdUnits">0 units sold</div></div>
+            <div class="card"><div class="stat-label">Products</div><div class="stat-val" id="sdProdCnt">0</div><div class="stat-sub" id="sdStockUnits">0 units in stock</div></div>
+            <div class="card"><div class="stat-label">Bills</div><div class="stat-val" id="sdBillCnt">0</div><div class="stat-sub">Itemized receipts</div></div>
+            <div class="card"><div class="stat-label">Pending Udhar</div><div class="stat-val" style="color:var(--terracotta)" id="sdUdhar">₹0</div><div class="stat-sub" id="sdCustCnt">0 customers</div></div>
+          </div>
+
+          <!-- Sub-tabs inside this shop ONLY -->
+          <div class="subtabs">
+            <button class="subtab active" data-sdtab="products">Products &amp; Stock</button>
+            <button class="subtab" data-sdtab="bills">Bills</button>
+            <button class="subtab" data-sdtab="udhar">Customers &amp; Udhar</button>
+            <button class="subtab" data-sdtab="daily">Daily Sales</button>
+          </div>
+
+          <div class="card table-wrap" id="sdPanel-products">
+            <table>
+              <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Sold</th><th>Barcode</th><th>Status</th></tr></thead>
+              <tbody id="sdTblProducts"></tbody>
+            </table>
+          </div>
+          <div class="card table-wrap hidden" id="sdPanel-bills">
+            <table>
+              <thead><tr><th>Bill #</th><th>Date</th><th>Customer</th><th>Method</th><th>Units</th><th>Total</th><th>Paid</th><th>Udhar +</th></tr></thead>
+              <tbody id="sdTblBills"></tbody>
+            </table>
+          </div>
+          <div class="card table-wrap hidden" id="sdPanel-udhar">
+            <table>
+              <thead><tr><th>Customer</th><th>Phone</th><th>Pending Balance</th><th>Status</th></tr></thead>
+              <tbody id="sdTblUdhar"></tbody>
+            </table>
+          </div>
+          <div class="card table-wrap hidden" id="sdPanel-daily">
+            <table>
+              <thead><tr><th>Date</th><th>Sales Amount</th><th>Units Sold</th></tr></thead>
+              <tbody id="sdTblDaily"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <!-- STOCK -->
-      <section id="tab-stock" class="hidden">
-        <div class="head">
-          <div><h1>Inventory &amp; Stock</h1><p>All products across loaded shops</p></div>
-          <input id="searchStock" placeholder="Search product, shop, barcode..." style="max-width:280px" />
-        </div>
-        <div class="card table-wrap">
-          <table>
-            <thead><tr><th>Product</th><th>Shop</th><th>Category</th><th>Price</th><th>Stock</th><th>Sold</th><th>Barcode</th><th>Status</th></tr></thead>
-            <tbody id="tblStock"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- BILLS -->
-      <section id="tab-bills" class="hidden">
-        <div class="head">
-          <div><h1>POS Bills</h1><p>Complete itemized receipts across loaded shops</p></div>
-          <input id="searchBills" placeholder="Search bill no, customer, shop..." style="max-width:280px" />
-        </div>
-        <div class="card table-wrap">
-          <table>
-            <thead><tr><th>Bill #</th><th>Date</th><th>Shop</th><th>Customer</th><th>Method</th><th>Items</th><th>Total</th><th>Paid</th><th>Udhar +</th></tr></thead>
-            <tbody id="tblBills"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- UDHAR -->
-      <section id="tab-udhar" class="hidden">
-        <div class="head">
-          <div><h1>Udhar Khata</h1><p>Pending customer balances across loaded shops</p></div>
-          <input id="searchUdhar" placeholder="Search customer, phone, shop..." style="max-width:280px" />
-        </div>
-        <div class="card table-wrap">
-          <table>
-            <thead><tr><th>Customer</th><th>Shop</th><th>Phone</th><th>Pending Udhar</th><th>Status</th></tr></thead>
-            <tbody id="tblUdhar"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- APP UPDATES PUBLISHER -->
+      <!-- 3. APP UPDATES PUBLISHER -->
       <section id="tab-updates" class="hidden">
         <div class="head">
-          <div><h1>Publish App Update</h1><p>Preview &amp; push Optional or Force updates to <code>appConfig/android</code></p></div>
+          <div>
+            <h1>Publish App Update</h1>
+            <p>Preview &amp; push Optional or Force updates to your Android app (<code>com.ganvo</code>)</p>
+          </div>
         </div>
         <div class="grid2">
           <div class="card">
@@ -352,7 +344,6 @@
             </div>
             <div id="pubStatus" class="status"></div>
           </div>
-
           <div class="card">
             <h2 style="margin:0 0 10px;font-size:15px;text-align:center">Live Phone Popup Preview</h2>
             <div class="phone">
@@ -374,7 +365,6 @@
           </div>
         </div>
       </section>
-
     </main>
   </div>
 
@@ -383,6 +373,7 @@
     import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
     import { getDatabase, ref, get, set, remove } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-database.js";
 
+    const ADMIN_EMAIL = "vipgodxowner@gmail.com";
     const firebaseConfig = {
       apiKey: "AIzaSyCEu6jIT9oJW-L8XSlVlyxv8ovF7v6-RR4",
       authDomain: "smartaishop-2ffc9.firebaseapp.com",
@@ -403,7 +394,8 @@
 
     let rawUsers = {};
     let forceMode = false;
-    let salesChart, payChart;
+    let salesChart;
+    let selectedUid = null;
 
     function showStatus(id, msg, ok = true) {
       const el = $(id);
@@ -416,157 +408,181 @@
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
     }
     document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-    $("refreshLiveBtn").onclick = loadLiveData;
-    $("btnQuickUpdates").onclick = () => switchTab("updates");
+    $("goShopsBtn").onclick = () => switchTab("shops");
 
-    function flattenUsers(usersObj) {
-      const shops = [], products = [], bills = [], customers = [];
-      const dailyMap = {};
-      const payMap = { Cash: 0, UPI: 0, Credit: 0, Partial: 0, "Not recorded": 0 };
-      let totalSales = 0, totalUnits = 0, totalUdhar = 0, paidPlans = 0, freePlans = 0;
-
-      Object.entries(usersObj || {}).forEach(([uid, u]) => {
-        if (!u || typeof u !== "object") return;
-        const info = u.info || {};
-        const shopName = info.shop || "Unnamed Shop";
-        const plan = (u.plan || "free").toLowerCase();
-        if (plan === "paid") paidPlans++; else freePlans++;
-        const data = u.data || {};
-        let shopSales = 0, shopUdhar = 0;
-
-        Object.entries(data.salesDays || {}).forEach(([day, d]) => {
-          const amt = Number(d?.amount) || 0;
-          const units = Number(d?.units) || 0;
-          shopSales += amt; totalSales += amt; totalUnits += units;
-          dailyMap[day] = (dailyMap[day] || 0) + amt;
-        });
-
-        Object.entries(data.products || {}).forEach(([pid, p]) => {
-          if (!p) return;
-          products.push({ shop: shopName, name: p.name || "", category: p.category || "Grocery", price: Number(p.price) || 0, stock: Number(p.stock) || 0, sold: Number(p.unitsSold) || 0, barcode: p.barcode || "", limit: Number(info.lowStockLimit) || 8 });
-        });
-
-        Object.entries(data.customers || {}).forEach(([cid, c]) => {
-          if (!c) return;
-          const due = Number(c.due) || 0;
-          shopUdhar += due; totalUdhar += due;
-          customers.push({ shop: shopName, name: c.name || "", phone: c.phone || "", due });
-        });
-
-        Object.entries(data.bills || {}).forEach(([bid, b]) => {
-          if (!b) return;
-          const pm = (b.paymentMethod || "").toLowerCase();
-          const label = pm === "cash" ? "Cash" : pm === "upi" ? "UPI" : (pm === "credit" || pm === "udhar") ? "Credit" : pm === "partial" ? "Partial" : "Not recorded";
-          payMap[label] = (payMap[label] || 0) + (Number(b.amount) || 0);
-          bills.push({ billNo: b.billNumber || bid.slice(-6).toUpperCase(), date: b.date || "", shop: shopName, customer: b.customerName || "Walk-in", method: label, units: Number(b.units) || 0, amount: Number(b.amount) || 0, paid: b.paidAmount, dueAdded: b.dueAdded });
-        });
-
-        shops.push({ uid, shop: shopName, owner: info.name || "", city: info.city || "", phone: info.ownerPhone || "", mail: info.mail || "", plan, sales: shopSales, udhar: shopUdhar });
-      });
-
-      return { shops, products, bills, customers, dailyMap, payMap, totalSales, totalUnits, totalUdhar, paidPlans, freePlans };
+    function istDateOffset(offset = 0) {
+      return new Date(Date.now() + 330 * 60000 + offset * 86400000).toISOString().slice(0, 10);
     }
 
-    function renderAll() {
-      const d = flattenUsers(rawUsers);
-      $("cntShops").textContent = d.shops.length;
-      $("cntStock").textContent = d.products.length;
-      $("cntBills").textContent = d.bills.length;
-      $("cntUdhar").textContent = rs(d.totalUdhar);
+    function getShopsList() {
+      const activeKeys = new Set(Array.from({ length: 7 }, (_, i) => istDateOffset(-i)));
+      return Object.entries(rawUsers || {}).filter(([, u]) => u && typeof u === "object").map(([uid, u]) => {
+        const info = u.info || {};
+        const data = u.data || {};
+        const salesEntries = Object.entries(data.salesDays || {});
+        const totalSales = salesEntries.reduce((s, [, d]) => s + (Number(d?.amount) || 0), 0);
+        const totalUnits = salesEntries.reduce((s, [, d]) => s + (Number(d?.units) || 0), 0);
+        const isActive7 = salesEntries.some(([k, d]) => activeKeys.has(k) && (Number(d?.amount) || 0) > 0);
+        const bills = Object.entries(data.bills || {});
+        const hasNewAppUsage = bills.some(([, b]) => b && b.paymentMethod) || Object.keys(data.udharTransactions || {}).length > 0;
+        const customers = Object.entries(data.customers || {});
+        const totalUdhar = customers.reduce((s, [, c]) => s + (Number(c?.due) || 0), 0);
+        const products = Object.entries(data.products || {});
+        return { uid, info, plan: (u.plan || "free").toLowerCase(), data, totalSales, totalUnits, isActive7, hasNewAppUsage, bills, customers, totalUdhar, products, salesEntries };
+      });
+    }
 
-      $("ovSales").textContent = rs(d.totalSales);
-      $("ovUnits").textContent = `${d.totalUnits.toLocaleString("en-IN")} units sold`;
-      $("ovShops").textContent = d.shops.length;
-      $("ovPlans").textContent = `${d.paidPlans} Paid · ${d.freePlans} Free`;
-      $("ovBills").textContent = d.bills.length;
-      $("ovAvgBill").textContent = `Avg ${rs(d.bills.length ? d.totalSales / d.bills.length : 0)}`;
-      $("ovUdhar").textContent = rs(d.totalUdhar);
-      $("ovUdharCusts").textContent = `Across ${d.customers.filter(c => c.due > 0).length} pending customers`;
+    function renderOverviewAndList() {
+      const shops = getShopsList();
+      const totalSales = shops.reduce((s, x) => s + x.totalSales, 0);
+      const totalUnits = shops.reduce((s, x) => s + x.totalUnits, 0);
+      const totalBills = shops.reduce((s, x) => s + x.bills.length, 0);
+      const totalUdhar = shops.reduce((s, x) => s + x.totalUdhar, 0);
+      const pendingCusts = shops.reduce((s, x) => s + x.customers.filter(([, c]) => (Number(c?.due) || 0) > 0).length, 0);
+      const paidCnt = shops.filter(x => x.plan === "paid").length;
+      const appUsers = shops.filter(x => x.hasNewAppUsage).length;
+      const active7 = shops.filter(x => x.isActive7).length;
 
-      const qs = ($("searchShops").value || "").toLowerCase();
-      $("tblShops").innerHTML = d.shops
-        .filter(s => `${s.shop} ${s.owner} ${s.city} ${s.phone} ${s.mail}`.toLowerCase().includes(qs))
-        .map(s => `<tr><td><b>${esc(s.shop)}</b></td><td>${esc(s.owner)}</td><td>${esc(s.city)}</td><td>${esc(s.phone)}</td><td>${esc(s.mail)}</td><td><span class="tag ${s.plan === "paid" ? "tag-ok" : "tag-tint"}">${esc(s.plan)}</span></td><td>${rs(s.sales)}</td><td>${rs(s.udhar)}</td></tr>`).join("") || `<tr><td colspan="8" style="color:var(--muted)">No shops loaded.</td></tr>`;
+      $("cntShops").textContent = shops.length;
+      $("ovTotalUsers").textContent = shops.length;
+      $("ovPlanSplit").textContent = `${paidCnt} Paid · ${shops.length - paidCnt} Free`;
+      $("ovActive7").textContent = active7;
+      $("ovAppUsers").textContent = appUsers;
+      $("ovWebUsers").textContent = shops.length - appUsers;
+      $("ovSales").textContent = rs(totalSales);
+      $("ovUnits").textContent = `${totalUnits.toLocaleString("en-IN")} units sold across all shops`;
+      $("ovBills").textContent = totalBills;
+      $("ovUdhar").textContent = rs(totalUdhar);
+      $("ovUdharCount").textContent = `Across ${pendingCusts} pending customers`;
 
-      const qp = ($("searchStock").value || "").toLowerCase();
-      $("tblStock").innerHTML = d.products
-        .filter(p => `${p.name} ${p.shop} ${p.category} ${p.barcode}`.toLowerCase().includes(qp))
-        .map(p => `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.shop)}</td><td>${esc(p.category)}</td><td>${rs(p.price)}</td><td>${p.stock}</td><td>${p.sold}</td><td>${esc(p.barcode)}</td><td><span class="tag ${p.stock === 0 ? "tag-err" : p.stock < p.limit ? "tag-warn" : "tag-ok"}">${p.stock === 0 ? "Out" : p.stock < p.limit ? "Low" : "OK"}</span></td></tr>`).join("") || `<tr><td colspan="8" style="color:var(--muted)">No products loaded.</td></tr>`;
-
-      const qb = ($("searchBills").value || "").toLowerCase();
-      $("tblBills").innerHTML = d.bills
-        .filter(b => `${b.billNo} ${b.customer} ${b.shop} ${b.method}`.toLowerCase().includes(qb))
-        .sort((a, b) => b.date.localeCompare(a.date))
-        .map(b => `<tr><td><b>${esc(b.billNo)}</b></td><td>${esc(b.date)}</td><td>${esc(b.shop)}</td><td>${esc(b.customer)}</td><td><span class="tag tag-tint">${esc(b.method)}</span></td><td>${b.units}</td><td><b>${rs(b.amount)}</b></td><td>${b.paid != null ? rs(b.paid) : "—"}</td><td>${b.dueAdded != null ? rs(b.dueAdded) : "—"}</td></tr>`).join("") || `<tr><td colspan="9" style="color:var(--muted)">No bills loaded.</td></tr>`;
-
-      const qu = ($("searchUdhar").value || "").toLowerCase();
-      $("tblUdhar").innerHTML = d.customers
-        .filter(c => `${c.name} ${c.phone} ${c.shop}`.toLowerCase().includes(qu))
-        .sort((a, b) => b.due - a.due)
-        .map(c => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.shop)}</td><td>${esc(c.phone)}</td><td><b>${rs(c.due)}</b></td><td><span class="tag ${c.due > 0 ? "tag-err" : "tag-ok"}">${c.due > 0 ? "Pending" : "Paid"}</span></td></tr>`).join("") || `<tr><td colspan="5" style="color:var(--muted)">No customers loaded.</td></tr>`;
-
-      // Charts
-      const days = Object.keys(d.dailyMap).sort().slice(-10);
+      const dailyMap = {};
+      shops.forEach(sh => sh.salesEntries.forEach(([day, d]) => {
+        dailyMap[day] = (dailyMap[day] || 0) + (Number(d?.amount) || 0);
+      }));
+      const days = Object.keys(dailyMap).sort().slice(-10);
       salesChart?.destroy();
       salesChart = new Chart($("salesChart"), {
         type: "bar",
-        data: { labels: days, datasets: [{ label: "Sales (₹)", data: days.map(k => d.dailyMap[k]), backgroundColor: "#C2410C", borderRadius: 6 }] },
+        data: { labels: days, datasets: [{ label: "Sales (₹)", data: days.map(k => dailyMap[k]), backgroundColor: "#C2410C", borderRadius: 6 }] },
         options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
       });
 
-      const pLabels = Object.keys(d.payMap).filter(k => d.payMap[k] > 0);
-      payChart?.destroy();
-      payChart = new Chart($("payChart"), {
-        type: "doughnut",
-        data: { labels: pLabels, datasets: [{ data: pLabels.map(k => d.payMap[k]), backgroundColor: ["#15803D", "#0284C7", "#C2410C", "#D97706", "#9C7866"] }] },
-        options: { plugins: { legend: { position: "bottom" } } }
-      });
+      const q = ($("searchShops").value || "").toLowerCase();
+      const filtered = shops.filter(s => `${s.info.shop} ${s.info.name} ${s.info.city} ${s.info.ownerPhone} ${s.info.mail}`.toLowerCase().includes(q));
+      $("tblShops").innerHTML = filtered.map(s => `
+        <tr class="shop-row" data-uid="${esc(s.uid)}">
+          <td><b>${esc(s.info.shop || "Unnamed Shop")}</b></td>
+          <td>${esc(s.info.name || "—")}</td>
+          <td>${esc(s.info.city || "—")}</td>
+          <td>${esc(s.info.ownerPhone || "—")}</td>
+          <td><span class="tag ${s.hasNewAppUsage ? "tag-blue" : "tag-warn"}">${s.hasNewAppUsage ? "App / Updated" : "Web / Legacy"}</span></td>
+          <td><span class="tag ${s.plan === "paid" ? "tag-ok" : "tag-tint"}">${esc(s.plan)}</span></td>
+          <td><b>${rs(s.totalSales)}</b></td>
+          <td style="color:${s.totalUdhar > 0 ? "var(--terracotta)" : "var(--green)"};font-weight:700">${rs(s.totalUdhar)}</td>
+          <td><button class="btn btn-outline" style="padding:5px 10px;font-size:11.5px">View →</button></td>
+        </tr>`).join("") || `<tr><td colspan="9" style="color:var(--muted)">No shops found.</td></tr>`;
+
+      document.querySelectorAll("tr.shop-row").forEach(tr => tr.onclick = () => openShopDetail(tr.dataset.uid));
     }
 
-    for (const id of ["searchShops", "searchStock", "searchBills", "searchUdhar"]) $(id).addEventListener("input", renderAll);
+    function openShopDetail(uid) {
+      const shop = getShopsList().find(s => s.uid === uid);
+      if (!shop) return;
+      selectedUid = uid;
+      $("shopsListView").classList.add("hidden");
+      $("shopDetailView").classList.remove("hidden");
 
-    // JSON snapshot loader (works for exported Firebase users.json!)
+      const i = shop.info;
+      $("sdShopName").textContent = i.shop || "Unnamed Shop";
+      $("sdSub").textContent = `${i.name || "Owner"} · ${i.city || "City not set"}`;
+      $("sdPlanBadge").textContent = shop.plan;
+      $("sdPlanBadge").className = "tag " + (shop.plan === "paid" ? "tag-ok" : "tag-tint");
+
+      $("sdInfoGrid").innerHTML = [
+        ["Owner", i.name || "—"],
+        ["Phone", i.ownerPhone || "—"],
+        ["Email", i.mail || "—"],
+        ["Business Type", i.businessType || "—"],
+        ["City / Area", i.city || "—"],
+        ["Low Stock Limit", i.lowStockLimit || 8],
+        ["Address", i.address || "—"],
+        ["UID", shop.uid],
+      ].map(([k, v]) => `<div class="info-item"><small>${esc(k)}</small><span>${esc(v)}</span></div>`).join("");
+
+      const stockUnits = shop.products.reduce((s, [, p]) => s + (Number(p?.stock) || 0), 0);
+      $("sdSales").textContent = rs(shop.totalSales);
+      $("sdUnits").textContent = `${shop.totalUnits} units sold`;
+      $("sdProdCnt").textContent = shop.products.length;
+      $("sdStockUnits").textContent = `${stockUnits} units in stock`;
+      $("sdBillCnt").textContent = shop.bills.length;
+      $("sdUdhar").textContent = rs(shop.totalUdhar);
+      $("sdCustCnt").textContent = `${shop.customers.length} customers`;
+
+      const limit = Number(i.lowStockLimit) || 8;
+      $("sdTblProducts").innerHTML = shop.products.map(([, p]) => {
+        const st = Number(p?.stock) || 0;
+        return `<tr><td><b>${esc(p?.name)}</b></td><td>${esc(p?.category || "Grocery")}</td><td>${rs(p?.price)}</td><td>${st}</td><td>${Number(p?.unitsSold) || 0}</td><td>${esc(p?.barcode || "—")}</td><td><span class="tag ${st === 0 ? "tag-err" : st < limit ? "tag-warn" : "tag-ok"}">${st === 0 ? "Out" : st < limit ? "Low" : "OK"}</span></td></tr>`;
+      }).join("") || `<tr><td colspan="7" style="color:var(--muted)">No products in this shop.</td></tr>`;
+
+      $("sdTblBills").innerHTML = shop.bills.sort(([,a],[,b]) => (b?.createdAt || 0) - (a?.createdAt || 0)).map(([bid, b]) => {
+        const pm = (b?.paymentMethod || "").toLowerCase();
+        const method = pm === "cash" ? "Cash" : pm === "upi" ? "UPI" : (pm === "credit" || pm === "udhar") ? "Credit" : pm === "partial" ? "Partial" : "Not recorded";
+        return `<tr><td><b>${esc(b?.billNumber || bid.slice(-6).toUpperCase())}</b></td><td>${esc(b?.date || "")}</td><td>${esc(b?.customerName || "Walk-in")}</td><td><span class="tag tag-tint">${method}</span></td><td>${Number(b?.units) || 0}</td><td><b>${rs(b?.amount)}</b></td><td>${b?.paidAmount != null ? rs(b.paidAmount) : "—"}</td><td>${b?.dueAdded != null ? rs(b.dueAdded) : "—"}</td></tr>`;
+      }).join("") || `<tr><td colspan="8" style="color:var(--muted)">No bills recorded in this shop.</td></tr>`;
+
+      $("sdTblUdhar").innerHTML = shop.customers.sort(([,a],[,b]) => (Number(b?.due)||0) - (Number(a?.due)||0)).map(([, c]) => {
+        const due = Number(c?.due) || 0;
+        return `<tr><td><b>${esc(c?.name)}</b></td><td>${esc(c?.phone || "—")}</td><td><b>${rs(due)}</b></td><td><span class="tag ${due > 0 ? "tag-err" : "tag-ok"}">${due > 0 ? "Pending" : "Paid"}</span></td></tr>`;
+      }).join("") || `<tr><td colspan="4" style="color:var(--muted)">No customers in this shop.</td></tr>`;
+
+      $("sdTblDaily").innerHTML = shop.salesEntries.sort(([a],[b]) => b.localeCompare(a)).map(([day, d]) =>
+        `<tr><td><b>${esc(day)}</b></td><td><b>${rs(d?.amount)}</b></td><td>${Number(d?.units) || 0}</td></tr>`
+      ).join("") || `<tr><td colspan="3" style="color:var(--muted)">No daily sales yet.</td></tr>`;
+    }
+
+    $("backToShopsBtn").onclick = () => {
+      selectedUid = null;
+      $("shopDetailView").classList.add("hidden");
+      $("shopsListView").classList.remove("hidden");
+    };
+    document.querySelectorAll(".subtab").forEach(btn => btn.onclick = () => {
+      document.querySelectorAll(".subtab").forEach(b => b.classList.toggle("active", b === btn));
+      ["products", "bills", "udhar", "daily"].forEach(k => $("sdPanel-" + k).classList.toggle("hidden", k !== btn.dataset.sdtab));
+    });
+    $("searchShops").addEventListener("input", renderOverviewAndList);
+
     $("jsonFileInput").onchange = async (e) => {
       const file = e.target.files[0];
       if (!file) return;
       try {
         const parsed = JSON.parse(await file.text());
         rawUsers = parsed.users || parsed;
-        $("sourceTitle").textContent = "Data Source: JSON Snapshot";
+        $("sourceTitle").textContent = "JSON Snapshot";
         $("sourceSub").textContent = file.name;
-        renderAll();
-        showStatus("globalStatus", `Loaded ${Object.keys(rawUsers).length} accounts from ${file.name}.`, true);
-      } catch (err) {
+        renderOverviewAndList();
+        showStatus("globalStatus", `Loaded ${Object.keys(rawUsers).length} shops from ${file.name}.`, true);
+      } catch {
         showStatus("globalStatus", "Invalid JSON file.", false);
       }
       e.target.value = "";
     };
 
-    // Live Firebase load (tries all users first if admin rule enabled; falls back to own UID)
     async function loadLiveData() {
       const u = auth.currentUser;
       if (!u) return;
       try {
-        const allSnap = await get(ref(db, "users"));
-        rawUsers = allSnap.val() || {};
-        $("sourceTitle").textContent = "Data Source: Live Firebase (All Shops)";
+        const snap = await get(ref(db, "users"));
+        rawUsers = snap.val() || {};
+        $("sourceTitle").textContent = "Live Firebase";
         $("sourceSub").textContent = `${Object.keys(rawUsers).length} shops synced`;
-        renderAll();
-        showStatus("globalStatus", "Loaded all shops live from Firebase.", true);
+        renderOverviewAndList();
+        if (selectedUid) openShopDetail(selectedUid);
+        showStatus("globalStatus", "Live data synced.", true);
       } catch {
-        try {
-          const ownSnap = await get(ref(db, "users/" + u.uid));
-          rawUsers = ownSnap.exists() ? { [u.uid]: ownSnap.val() } : {};
-          $("sourceTitle").textContent = "Data Source: Live (Your Shop)";
-          $("sourceSub").textContent = "Add Admin UID rule to view all shops";
-          renderAll();
-          showStatus("globalStatus", "Loaded your shop live. To view ALL shops live, add your Admin UID to users/.read in Firebase Rules (or upload users.json).", true);
-        } catch (err) {
-          showStatus("globalStatus", "Could not read Firebase data.", false);
-        }
+        showStatus("globalStatus", "Permission denied reading all shops. Make sure vipgodxowner@gmail.com rule is published in Firebase Console.", false);
       }
     }
-    $("btnReloadLive").onclick = loadLiveData;
+    $("refreshLiveBtn").onclick = loadLiveData;
 
     // App Update Publisher
     function currentUpdatePayload() {
@@ -620,26 +636,16 @@
     $("publishUpdateBtn").onclick = async () => {
       const p = currentUpdatePayload();
       if (!p.updateUrl) return showStatus("pubStatus", "Enter a valid APK or Play Store URL.", false);
-      try {
-        await set(ref(db, "appConfig/android"), p);
-        showStatus("pubStatus", "Published to appConfig/android!", true);
-      } catch {
-        showStatus("pubStatus", "Permission denied! Add your Admin UID to appConfig/.write in Firebase Rules.", false);
-      }
+      try { await set(ref(db, "appConfig/android"), p); showStatus("pubStatus", "Published! Users opening Ganvo will see this update popup.", true); }
+      catch { showStatus("pubStatus", "Permission denied publishing update.", false); }
     };
     $("disableUpdateBtn").onclick = async () => {
       if (!confirm("Disable the update popup for all users?")) return;
-      try {
-        await remove(ref(db, "appConfig/android"));
-        showStatus("pubStatus", "Update popup disabled.", true);
-      } catch {
-        showStatus("pubStatus", "Permission denied! Check appConfig/.write in Firebase Rules.", false);
-      }
+      try { await remove(ref(db, "appConfig/android")); showStatus("pubStatus", "Update popup disabled.", true); }
+      catch { showStatus("pubStatus", "Permission denied.", false); }
     };
 
-    const ADMIN_EMAIL = "vipgodxowner@gmail.com";
-
-    // Auth (Google Only, restricted to vipgodxowner@gmail.com)
+    // Google Login Gate
     $("googleLoginBtn").onclick = async () => {
       try {
         const provider = new GoogleAuthProvider();
@@ -656,24 +662,19 @@
         await signOut(auth);
         $("loginGate").classList.remove("hidden");
         $("adminApp").classList.add("hidden");
-        showStatus("authStatus", "Access denied. Only vipgodxowner@gmail.com can access this admin dashboard.", false);
+        showStatus("authStatus", "Access denied. Only vipgodxowner@gmail.com is allowed.", false);
         return;
       }
       const allowed = !!user;
       $("loginGate").classList.toggle("hidden", allowed);
       $("adminApp").classList.toggle("hidden", !allowed);
-      $("logoutBtn").classList.toggle("hidden", !allowed);
       if (user) {
         $("signedUserTxt").textContent = user.email;
+        syncUpdatePreview();
         loadLiveData();
         loadLiveUpdate();
-      } else {
-        $("signedUserTxt").textContent = "Not signed in";
       }
     });
-
-    syncUpdatePreview();
-    renderAll();
   </script>
 </body>
 </html>
