@@ -319,6 +319,13 @@
             <p>Preview &amp; push Optional or Force updates to your Android app (<code>com.ganvo</code>)</p>
           </div>
         </div>
+        <div id="liveUpdateBanner" class="card" style="margin-bottom:14px;padding:12px 16px;display:flex;align-items:center;gap:10px;background:#FFFBEB;border-color:#FCD34D">
+          <span id="liveDot" style="width:10px;height:10px;border-radius:99px;background:#15803D;flex:none"></span>
+          <div style="flex:1;font-size:13px">
+            <b id="liveSummary">Checking live Firebase update config…</b>
+            <div id="liveSub" style="font-size:11.5px;color:var(--muted);margin-top:2px">Path: appConfig/android</div>
+          </div>
+        </div>
         <div class="grid2">
           <div class="card">
             <label>Update Mode</label>
@@ -327,13 +334,16 @@
               <button type="button" id="forceBtn" class="toggle-btn">Force (Must Update)</button>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-              <div><label>Version Name</label><input id="versionName" value="1.0.1" /></div>
-              <div><label>Latest Version Code</label><input id="latestVersionCode" type="number" min="1" value="2" /></div>
+              <div><label>Version Name</label><input id="versionName" value="1.0.17" /></div>
+              <div><label>Latest Version Code</label><input id="latestVersionCode" type="number" min="1" value="117" /></div>
             </div>
             <label>Minimum Allowed Version Code</label>
-            <input id="minVersionCode" type="number" min="0" value="1" />
-            <label>APK Download / Play Store URL</label>
-            <input id="updateUrl" type="url" placeholder="https://github.com/.../Ganvo-v1.0.1.apk or Play Store link" />
+            <input id="minVersionCode" type="number" min="0" value="117" />
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <label style="margin-top:10px">APK Download / Play Store URL</label>
+              <button type="button" id="fillReleaseUrlBtn" class="btn btn-outline" style="padding:4px 9px;font-size:11px;margin-top:8px">Use Releases Link</button>
+            </div>
+            <input id="updateUrl" type="url" placeholder="https://github.com/vishnulpu12/Ganvo-App-Releases/releases/latest/download/Ganvo-app.apk" />
             <label>Update Message</label>
             <textarea id="updateMessage">New features, faster billing and bug fixes!</textarea>
             <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
@@ -708,32 +718,112 @@
         syncUpdatePreview();
       });
     }
+    const DEFAULT_RELEASE_URL = "https://github.com/vishnulpu12/Ganvo-App-Releases/releases/latest/download/Ganvo-app.apk";
+    function showAdminToast(msg, ok = true) {
+      let t = document.getElementById("adminToast");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "adminToast";
+        t.style.cssText = "position:fixed;right:20px;bottom:20px;z-index:9999;padding:12px 16px;border-radius:12px;color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:opacity .2s;";
+        document.body.appendChild(t);
+      }
+      t.style.background = ok ? "#15803D" : "#B91C1C";
+      t.textContent = msg;
+      t.style.opacity = "1";
+      clearTimeout(window._adminToastTimer);
+      window._adminToastTimer = setTimeout(() => { t.style.opacity = "0"; }, 3500);
+    }
+    function updateLiveBanner(d, timeStr) {
+      const dot = $("liveDot"), sum = $("liveSummary"), sub = $("liveSub"), box = $("liveUpdateBanner");
+      if (!dot || !sum || !sub || !box) return;
+      if (!d) {
+        dot.style.background = "#B91C1C";
+        box.style.background = "#FEF2F2";
+        box.style.borderColor = "#FCA5A5";
+        sum.textContent = "No active update popup (Disabled)";
+        sub.textContent = "Checked at " + (timeStr || new Date().toLocaleTimeString());
+        return;
+      }
+      const isForce = (d.minVersionCode ?? 0) >= (d.latestVersionCode ?? 1);
+      dot.style.background = "#15803D";
+      box.style.background = "#F0FDF4";
+      box.style.borderColor = "#86EFAC";
+      sum.textContent = "LIVE: v" + (d.versionName || "?") + " (code " + (d.latestVersionCode ?? "?") + ") · " + (isForce ? "FORCE" : "OPTIONAL");
+      sub.textContent = (d.updateUrl || "No URL") + "  •  Synced " + (timeStr || new Date().toLocaleTimeString());
+    }
+    $("fillReleaseUrlBtn").onclick = () => {
+      $("updateUrl").value = DEFAULT_RELEASE_URL;
+      syncUpdatePreview();
+      showAdminToast("Filled Ganvo-App-Releases URL!");
+    };
     async function loadLiveUpdate() {
       try {
         const snap = await get(ref(db, "appConfig/android"));
+        const now = new Date().toLocaleTimeString();
         if (snap.exists()) {
           const d = snap.val();
-          $("versionName").value = d.versionName || "1.0.1";
-          $("latestVersionCode").value = d.latestVersionCode ?? 2;
-          $("minVersionCode").value = d.minVersionCode ?? 1;
-          $("updateUrl").value = d.updateUrl || "";
+          $("versionName").value = d.versionName || "1.0.17";
+          $("latestVersionCode").value = d.latestVersionCode ?? 117;
+          $("minVersionCode").value = d.minVersionCode ?? 117;
+          $("updateUrl").value = d.updateUrl || DEFAULT_RELEASE_URL;
           $("updateMessage").value = d.message || "";
           forceMode = (d.minVersionCode ?? 0) >= (d.latestVersionCode ?? 1);
           syncUpdatePreview();
+          updateLiveBanner(d, now);
+        } else {
+          updateLiveBanner(null, now);
         }
-      } catch {}
+      } catch (e) {
+        showAdminToast("Could not read live config.", false);
+      }
     }
-    $("loadUpdateBtn").onclick = loadLiveUpdate;
+    $("loadUpdateBtn").onclick = async () => {
+      await loadLiveUpdate();
+      showAdminToast("Reloaded live config from Firebase!");
+    };
     $("publishUpdateBtn").onclick = async () => {
+      const btn = $("publishUpdateBtn");
       const p = currentUpdatePayload();
-      if (!p.updateUrl) return showStatus("pubStatus", "Enter a valid APK or Play Store URL.", false);
-      try { await set(ref(db, "appConfig/android"), p); showStatus("pubStatus", "Published! Users opening Ganvo will see this update popup.", true); }
-      catch { showStatus("pubStatus", "Permission denied publishing update.", false); }
+      if (!p.updateUrl) {
+        showStatus("pubStatus", "Enter a valid APK or Play Store URL.", false);
+        showAdminToast("Enter a valid URL first!", false);
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Publishing…";
+      try {
+        await set(ref(db, "appConfig/android"), p);
+        const now = new Date().toLocaleTimeString();
+        const msg = "Published v" + p.versionName + " (code " + p.latestVersionCode + ") at " + now + "!";
+        updateLiveBanner(p, now);
+        showStatus("pubStatus", "✅ " + msg, true);
+        showAdminToast("✅ " + msg, true);
+      } catch {
+        showStatus("pubStatus", "Permission denied publishing update.", false);
+        showAdminToast("Permission denied!", false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Update";
+      }
     };
     $("disableUpdateBtn").onclick = async () => {
       if (!confirm("Disable the update popup for all users?")) return;
-      try { await remove(ref(db, "appConfig/android")); showStatus("pubStatus", "Update popup disabled.", true); }
-      catch { showStatus("pubStatus", "Permission denied.", false); }
+      const btn = $("disableUpdateBtn");
+      btn.disabled = true;
+      btn.textContent = "Disabling…";
+      try {
+        await remove(ref(db, "appConfig/android"));
+        const now = new Date().toLocaleTimeString();
+        updateLiveBanner(null, now);
+        showStatus("pubStatus", "Update popup disabled at " + now + ".", true);
+        showAdminToast("Update popup disabled!", true);
+      } catch {
+        showStatus("pubStatus", "Permission denied.", false);
+        showAdminToast("Permission denied!", false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Disable Popup";
+      }
     };
 
     // Google Login Gate
